@@ -26,3 +26,46 @@ print(round(cv, 0))
 
 dir.create("outputs", showWarnings = FALSE)
 write.csv(cv, "outputs/cv_summary.csv")
+
+
+
+
+
+
+
+
+
+
+
+
+library(ggplot2)
+
+# Prepare validation results
+results <- as.data.frame(as.table(cv))
+names(results) <- c("Model", "Metric", "Error")
+
+# Create comparison chart
+ggplot(results, aes(Model, Error, fill = Model)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = scales::comma(round(Error))),
+            vjust = -0.5) +
+  facet_wrap(~ Metric) +
+  scale_y_continuous(labels = scales::label_comma(),
+                     expand = expansion(mult = c(0, 0.15))) +
+  labs(title = "Local Heating Needs Improve Prediction Accuracy",
+       subtitle = "Leave-one-year-out validation | 10 observations",
+       x = NULL, y = "Prediction Error (MMcf)",
+       caption = "Lower prediction errors indicate better performance.") +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5, face = "bold"),
+        plot.subtitle = element_text(hjust = 0.5),
+        legend.position = "none")
+
+ggsave("images/07_model_validation.png",
+       width = 10, height = 5, dpi = 300, bg = "white")
+
+
+
+
+
+
