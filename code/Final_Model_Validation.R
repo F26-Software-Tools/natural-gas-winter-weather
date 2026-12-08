@@ -67,5 +67,34 @@ ggsave("images/07_model_validation.png",
 
 
 
+# Reload all 11 observations, including Neutral
+gas_full <- read_csv("data/Massachusetts_January_Combined.csv") %>%
+  rename(Gas = Gas_usage_MMcf,
+         HDD = `Jan HDD (base 65°F)`)
+
+# HDD regression
+m <- lm(Gas ~ HDD, data = gas_full)
+
+# Identify influential years
+data.frame(Year = gas_full$Year,
+           Cook_D = round(cooks.distance(m), 3))
+
+# Sensitivity analysis: exclude one year at a time
+slopes <- sapply(1:nrow(gas_full), function(i) {
+  coef(lm(Gas ~ HDD, data = gas_full[-i, ]))[2]
+})
+
+coef(m)
+range(slopes)
+
+# Export diagnostic and sensitivity results
+write.csv(data.frame(
+  Year = gas_full$Year,
+  Cook_D = cooks.distance(m),
+  HDD_Slope = slopes
+), "outputs/model_diagnostics.csv", row.names = FALSE)
+
+
+
 
 
