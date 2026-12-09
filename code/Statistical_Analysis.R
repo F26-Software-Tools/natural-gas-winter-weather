@@ -24,6 +24,29 @@ enso_kpis <- gas %>%
 
 print(enso_kpis)
 
+#Difference of Means Test: La Niña vs El Niño
+gas_two_enso <- gas %>%
+  filter(ENSO %in% c("La Niña", "El Niño")) %>%
+  droplevels()
+
+t_res <- t.test(Gas ~ ENSO, data = gas_two_enso)
+w_res <- wilcox.test(Gas ~ ENSO, data = gas_two_enso)
+
+diff_means_table <- data.frame(
+  Comparison = "La Niña vs. El Niño",
+  La_Nina_Mean_MMcf = round(mean(gas_two_enso$Gas[gas_two_enso$ENSO == "La Niña"]), 0),
+  El_Nino_Mean_MMcf = round(mean(gas_two_enso$Gas[gas_two_enso$ENSO == "El Niño"]), 0),
+  Difference_MMcf = round(
+    mean(gas_two_enso$Gas[gas_two_enso$ENSO == "La Niña"]) -
+      mean(gas_two_enso$Gas[gas_two_enso$ENSO == "El Niño"]), 0
+  ),
+  CI95_Lower_MMcf = round(-t_res$conf.int[2], 0),
+  CI95_Upper_MMcf = round(-t_res$conf.int[1], 0),
+  t_value = round(as.numeric(t_res$statistic), 2),
+  p_value = round(t_res$p.value, 3)
+)
+
+print(diff_means_table)
 # Model 1: Unadjusted January gas demand by ENSO phase
 m_unadjusted <- lm(Gas ~ ENSO, data = gas)
 print(summary(m_unadjusted))
@@ -60,5 +83,6 @@ model_results <- bind_rows(
 
 # Export the summary KPIs and regression models to CSV
 write_excel_csv(enso_kpis, "data/ENSO_Summary_KPIs.csv")
+write_excel_csv(diff_means_table, "data/ENSO_Difference_of_Means.csv")
 write_excel_csv(model_results, "data/ENSO_Model_Results.csv")
 
