@@ -142,7 +142,20 @@ Garrett's analysis compares two regression models:
 
 El Niño is the reference category. Both models use the same 11 observations.
 
-**Table 4. Regression results.**
+#### Two-Sample Difference-of-Means Test (La Niña vs. El Niño)
+
+Before controlling for local temperatures, a Welch two-sample t-test was conducted to test whether average January residential gas consumption differs directly between La Niña and El Niño winters (excluding the single Neutral year).
+
+**Table 4. Difference of means test of January residential gas use (La Niña vs. El Niño).**
+
+| Comparison | La Niña Mean (MMcf) | El Niño Mean (MMcf) | Difference (MMcf) | 95% confidence interval (MMcf) | t-value | p-value |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| La Niña vs. El Niño | 23,106 | 23,007 | 99 | −4,950 to 5,147 | 0.05 | 0.964 |
+
+January gas demand during La Niña years averaged **23,106 MMcf** which exceeds the **23,007 MMcf** average of El Niño year by **99 MMcf** (less than 0.5%). With a p-value of **0.964** and a 95% confidence interval that spans from **-4,950 MMcf to 5,147 MMcf.**This difference is not statistically significant which shows that ENSO phase alone does not clearly separate January gas demand without accounting for heating degree days (HDD).
+
+
+**Table 5. Regression results.**
 
 | Model | Term | Estimate (MMcf) | 95% confidence interval | p-value |
 | --- | --- | ---: | ---: | ---: |
@@ -168,7 +181,7 @@ Our additional question is: **Does including ENSO improve the explanation of Jan
 
 Anh added an HDD-only model and compared all three models.
 
-**Table 5. Model performance comparison.**
+**Table 6. Model performance comparison.**
 
 | Model | Parameters, including intercept | R² | Adjusted R² | In-sample RMSE (MMcf) |
 | --- | ---: | ---: | ---: | ---: |
@@ -255,7 +268,7 @@ Before implementing this approach, energy companies should validate the model us
 
 | Team member | Contributions |
 | --- | --- |
-| Garrett Barnachez | Collected EIA data, prepared the merged dataset and merge script, calculated ENSO group KPIs, fitted the two main regression models, and added EIA documentation. |
+| Garrett Barnachez | Collected EIA data, prepared the merged dataset and merge script, calculated ENSO group KPIs, performed the La Niña vs. El Niño difference of means test, fitted the two main regression models, updated visualization formatting, and added EIA documentation and statisitcal findings. |
 | Yiting Pei | Supplied NOAA weather data, calculated weather summaries and ENSO comparisons, created the temperature–gas chart, and added NOAA documentation and findings to the README. |
 | Anh Bui | Organized GitHub, created initial visualizations, developed the excursion analysis, performed model cross-validation and regression diagnostics, improved analytical storytelling, and integrated the final report. |
 
