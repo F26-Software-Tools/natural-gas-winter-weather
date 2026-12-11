@@ -1,8 +1,8 @@
-# NOAA Weather Analysis — ADEC 7900 Group 2, Checkpoint 2
+# NOAA Weather Analysis — ADEC 7900 Group 2, Final Report
 # Author: Yiting Pei
 # Run from the repository root (open Group Project ADEC7900.Rproj first).
-# Requires the existing Checkpoint 1 merged CSV; does not overwrite prior charts.
-# install.packages(c("readr", "dplyr", "ggplot2")) # Run once if needed
+# Uses the merged CSV to create Figure 4 and the NOAA weather summaries.
+# install.packages(c("readr", "dplyr", "ggplot2", "scales")) # Run once if needed
 
 library(readr)
 library(dplyr)
@@ -34,21 +34,40 @@ print(enso_weather)
 cat("Temperature vs gas correlation:", cor(weather$Temp_F, weather$Gas_MMcf), "\n")
 cat("HDD vs gas correlation:", cor(weather$HDD, weather$Gas_MMcf), "\n")
 
-# New plot: January temperature vs residential gas use.
+# Figure 4: January temperature and residential natural gas use.
 p_temp <- ggplot(weather, aes(x = Temp_F, y = Gas_MMcf)) +
-  geom_point(color = "#2563EB", size = 3) +
-  geom_smooth(method = "lm", se = FALSE, color = "#64748B") +
-  labs(title = "January Temperature and Residential Gas Use",
-       subtitle = "Massachusetts, 2015–2025 (11 observations)",
-       x = "January average temperature (°F)",
-       y = "Residential gas consumption (MMcf)",
-       caption = "Descriptive association; not evidence of causation") +
-  theme_minimal()
+  geom_smooth(method = "lm", formula = y ~ x, se = FALSE,
+              color = "#64748B", linewidth = 0.8) +
+  geom_point(color = "steelblue", size = 2.7) +
+  scale_x_continuous(breaks = scales::breaks_width(2)) +
+  scale_y_continuous(breaks = scales::breaks_width(2000),
+                     labels = scales::label_comma()) +
+  labs(
+    title = "January Temperature and Residential Natural Gas Use",
+    subtitle = "Massachusetts, 2015–2025",
+    x = "Average January temperature (°F)",
+    y = "Residential gas use (million cubic feet)",
+    caption = paste("Each dot represents one January. The line shows the fitted linear trend.",
+                    "Data from NOAA (temperature) and EIA (gas consumption).", sep = "\n")
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.title.position = "plot",
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    plot.subtitle = element_text(hjust = 0.5, margin = margin(b = 12)),
+    plot.caption.position = "plot",
+    plot.caption = element_text(hjust = 0, margin = margin(t = 10)),
+    panel.grid.major.x = element_blank(),
+    panel.grid.minor = element_blank(),
+    axis.title.x = element_text(margin = margin(t = 7)),
+    axis.title.y = element_text(margin = margin(r = 7)),
+    plot.margin = margin(14, 16, 14, 16)
+  )
 print(p_temp)
 
 dir.create("images", showWarnings = FALSE)
 ggsave("images/04_january_temperature_vs_gas.png", p_temp,
-       width = 8, height = 5, dpi = 300)
+       width = 8, height = 5, dpi = 300, bg = "white")
 
 # Optional: keep the summary output reproducible for README integration.
 dir.create("outputs", showWarnings = FALSE)

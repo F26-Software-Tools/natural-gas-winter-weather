@@ -100,33 +100,17 @@ Higher HDD values generally go with higher gas consumption. The correlation is a
 Average gas consumption is similar for El Niño and La Niña years, and the individual observations overlap. This sample does not show a clear separation between these two groups. Only one Neutral year is available.
 
 
-### 4. NOAA Weather Analysis — Checkpoint 2
+### 4. NOAA Weather Analysis
 
-For Checkpoint 2, we added a new analysis of January weather and residential natural gas consumption in Massachusetts from 2015 to 2025. The dataset includes 11 January observations.
+Residential natural gas use in Massachusetts was generally higher in colder Januaries (Figure 4, r = −0.917). January temperatures averaged 27.9°F and ranged from 21.8°F to 35.3°F. Heating degree days (HDD) averaged 1,114.5 and were also positively associated with gas use (r = 0.915).
 
-**Weather Data Summary**
+![Scatter plot showing higher residential natural gas use in colder Massachusetts Januaries](images/04_january_temperature_vs_gas.png)
 
-The average January temperature was 27.9°F, ranging from 21.8°F to 35.3°F. The average January heating degree days (HDD) was approximately 1,114.5.
+**Figure 4. January average temperature and residential natural gas use in Massachusetts, 2015–2025.** Each dot represents one January. The line shows the fitted linear trend. Gas use is measured in million cubic feet (MMcf).
 
-**Temperature and Natural Gas Consumption**
+For January supply planning, Massachusetts utilities can use local temperature or HDD forecasts to flag colder scenarios and check whether planned purchases and available storage could cover higher residential demand. Figure 4 describes an association across 11 historical observations. Setting purchase volumes would require a demand model tested on a longer history using forecast weather.
 
-We found a strong negative correlation between January average temperature and residential natural gas consumption (r = -0.917). This suggests that colder January temperatures were generally associated with higher gas consumption.
-
-HDD and gas consumption showed a strong positive correlation (r = 0.915). Higher HDD values were generally associated with higher gas consumption.
-
-**New Visualization**
-
-![January Temperature and Residential Gas Use](images/04_january_temperature_vs_gas.png)
-
-**Figure 4. Relationship between January temperature and gas consumption.**
-
-The scatter plot shows that gas consumption generally decreases as January temperature increases.
-
-**Limitations**
-
-The analysis only includes 11 January observations from Massachusetts. These relationships are descriptive and do not prove causation.
-
-**Supporting Files**
+**NOAA Supporting Files**
 
 - [NOAA Analysis R Script](code/NOAA_Checkpoint2_Analysis.R)
 - [NOAA Weather Summary](outputs/noaa_weather_summary.csv)
@@ -269,7 +253,7 @@ Before implementing this approach, energy companies should validate the model us
 | Team member | Contributions |
 | --- | --- |
 | Garrett Barnachez | Collected EIA data, prepared the merged dataset and merge script, calculated ENSO group KPIs, performed the La Niña vs. El Niño difference of means test, fitted the two main regression models, updated visualization formatting, and added EIA documentation and statisitcal findings. |
-| Yiting Pei | Supplied NOAA weather data, calculated weather summaries and ENSO comparisons, created the temperature–gas chart, and added NOAA documentation and findings to the README. |
+| Yiting Pei | Supplied and documented the NOAA weather data, calculated weather summaries and ENSO comparisons, and created and refined Figure 4. Interpreted the temperature and HDD findings for January natural gas supply planning. |
 | Anh Bui | Organized GitHub, created initial visualizations, developed the excursion analysis, performed model cross-validation and regression diagnostics, improved analytical storytelling, and integrated the final report. |
 
 ## GitHub Collaboration
@@ -297,17 +281,17 @@ Before submission, we will review the integrated report, check that the chart im
 | Main folder | README.md, the RStudio project, and EIA/NOAA documentation. |
 | `code` | Scripts for merging, weather analysis, regression analysis, and visualization. |
 | `data` | Original EIA and NOAA workbooks, the merged CSV, ENSO KPIs, and regression results. |
-| `images` | Six chart PNG files. |
+| `images` | Seven chart PNG files. |
 | `outputs` | Weather summaries, model-fit comparisons, the partial F test, and fitted values. |
 
 ## How to Run the Analysis
 
-1. Clone or download the repository and select `Team_2Checkpoint_2.0`.
+1. Clone or download the repository and select `Team_2Final`.
 2. Open `Group Project ADEC7900.Rproj` from the repository's main folder in RStudio.
 3. Install these packages once if needed:
 
 ```r
-install.packages(c("readxl", "readr", "dplyr", "ggplot2"))
+install.packages(c("readxl", "readr", "dplyr", "ggplot2", "scales"))
 ```
 
 4. Run the scripts in this order from the repository root:
